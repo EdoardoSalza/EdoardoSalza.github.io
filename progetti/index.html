@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progetti · IA e Didattica</title>
+<meta name="description" content="LaserMind: Gemini, visione artificiale e un robot laser per un gioco di deduzione.">
+<meta property="og:title" content="Progetti · IA e Didattica"><meta property="og:description" content="LaserMind: Gemini, visione artificiale e un robot laser per un gioco di deduzione."><meta property="og:type" content="website"><meta property="og:locale" content="it_IT">
+<link rel="canonical" href="https://ia.didabot.it/progetti/">
+<link rel="icon" href="../assets/img/icona.png">
+
+<link rel="stylesheet" href="../assets/sito.css">
+<script src="../assets/sito.js" defer></script>
+</head>
+<body class="progetti">
+<a class="vai" href="#contenuto">Vai al contenuto</a>
+<header class="testata"><div class="dentro">
+<a class="marchio" href="../index.html"><img src="../assets/img/icona.png" alt="" width="42" height="42"><span>IA e Didattica<small>Edoardo Salza</small></span></a>
+<button class="apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu" aria-label="Principale"><a class="con-ia" href="../didattica-con-ia/index.html">Didattica con l’IA</a><a class="applicazioni" href="../applicazioni/index.html">Applicazioni</a><a class="dell-ia" href="../didattica-dell-ia/index.html">Didattica dell’IA</a><a class="didabot" href="../didabot/index.html">DidaBot</a><a class="progetti" href="index.html" aria-current=page>Progetti</a><a class="chi-sono" href="../chi-sono/index.html">Chi sono</a><a class="contatti" href="../contatti/index.html">Contatti</a></nav>
+</div></header>
+<main id="contenuto"><div class="apertura pagina"><div class="dentro"><h1><span class="emo" aria-hidden="true">🚀</span>Progetti</h1><p>L’intelligenza artificiale esce dallo schermo: visione, ragionamento e robotica in un unico sistema.</p><ul class=salti><li><a href="#lasermind">LaserMind</a></li><li><a href="#partita">Una partita</a></li><li><a href="#classe">A scuola</a></li></ul></div></div><section class="fascia " id=lasermind><div class="dentro"><div class="grande"><div><h2>LaserMind</h2><p>Si può sfidare un’intelligenza artificiale a indovinare un codice di quattro colori? LaserMind prende un classico gioco di deduzione, sul modello di Bulls and Cows e ispirato a MasterMind™, e lo porta nel mondo fisico.</p>
+<p>La webcam guarda il tabellone, <strong>Gemini Robotics-ER</strong> riconosce i pioli e la loro posizione, <strong>Gemini Flash</strong> ragiona sulla mossa successiva e un robot pan-tilt con puntatore laser la indica cella per cella.</p>
+<p>È un progetto per i Campionati italiani della Robotica.</p>
+<div class="azioni"><a class="bottone" href="../assets/documenti/LaserMind_brochure.pdf">Scarica la brochure (PDF, 2,6 MB)</a><a class="bottone vuoto" href="https://github.com/EdoardoSalza/exp-lasermind">Repository (privato)</a></div></div>
+<figure><img src="../assets/img/lasermind-partita.webp" alt="Tabellone fisico ripreso dalla webcam, con i mirini verdi sulla riga da leggere, accanto al tabellone ricostruito a schermo"><figcaption>I mirini verdi segnano le quattro posizioni da leggere. A destra, la partita ricostruita.</figcaption></figure></div></div></section><section class="fascia chiara " id=partita><div class="dentro"><h2>Il ciclo di una mossa</h2><p>Percepire, ragionare, agire: è l’idea di Embodied AI, un’intelligenza artificiale con un corpo.</p>
+<ol class="passi"><li><strong>Vede</strong>La webcam riprende il tabellone e il modello restituisce colore e coordinate di ogni piolo.</li><li><strong>Calcola</strong>Il programma confronta la riga con il codice e assegna i pioli neri e bianchi.</li><li><strong>Ragiona</strong>A ogni turno Gemini riceve un prompt nuovo, con tutta la storia della partita, e propone la mossa.</li><li><strong>Indica</strong>Due servomotori puntano il laser sulla cella giusta. Una calibrazione su quattro punti corregge la prospettiva.</li></ol>
+<div style="height:36px"></div><div class="griglia due"><figure><img src="../assets/img/lasermind-lettura.webp" alt="Pannello: colori rilevati verde, rosso, blu, rosso; quattro pioli neri; codice indovinato" loading="lazy" style="max-width:420px"><figcaption>Il pannello mostra i colori letti e il punteggio calcolato.</figcaption></figure>
+<figure><img src="../assets/img/lasermind-vittoria.webp" alt="Schermata Hai vinto: codice segreto indovinato al quarto turno" loading="lazy" style="max-width:520px"><figcaption>Una partita vinta dalla persona, al quarto turno.</figcaption></figure></div></div></section><section class="fascia "><div class="dentro"><h2>Quattro modi di giocare</h2><p>Due richiedono soltanto il computer, due il tabellone vero.</p><div class="griglia quattro"><article class="scheda"><h3>L’IA indovina, a schermo</h3><p>Scegli il codice e guarda come il modello restringe le possibilità.</p></article><article class="scheda"><h3>L’IA indovina, con il robot</h3><p>Il laser indica dove mettere i pioli sul tabellone.</p></article><article class="scheda"><h3>Indovini tu, a schermo</h3><p>L’IA sceglie il codice e dà il punteggio.</p></article><article class="scheda"><h3>Indovini tu, con la webcam</h3><p>Giochi con i pioli veri: il sistema li legge e risponde.</p></article></div><div class="nota"><p>Al posto di Gemini si può sfidare il “Signor Knuth”: un algoritmo che trova sempre il codice in cinque mosse al massimo. Il confronto fra i due mostra bene la differenza tra un modello che ragiona sul linguaggio e una procedura esatta.</p></div></div></section><section class="fascia chiara " id=classe><div class="dentro"><h2>Che cosa si impara</h2><p>LaserMind è pensato per laboratori della secondaria, mostre e attività con maker e FabLab.</p><div class="griglia quattro"><article class="scheda"><h3>Logica e deduzione</h3><p>Ridurre uno spazio di possibilità a partire da informazioni parziali.</p></article><article class="scheda"><h3>Come lavora un modello</h3><p>Il pannello “Pensiero AI” mostra il prompt inviato e i passaggi del ragionamento.</p></article><article class="scheda"><h3>Visione artificiale</h3><p>Che cosa vuol dire “vedere” per una macchina, e dove sbaglia.</p></article><article class="scheda"><h3>Robotica</h3><p>Arduino, servomotori, calibrazione: dal calcolo al movimento.</p></article></div></div></section><section class="chiusura"><div class="dentro"><div><h2>Vuoi vedere LaserMind dal vivo?</h2><p>Il progetto si può presentare in una scuola, a una fiera o in un laboratorio.</p></div><a class="bottone" href="../contatti/index.html">Scrivi a Edoardo</a></div></section></main>
+<footer class="piede"><div class="dentro">
+<p>© 2025-2026 Edoardo Salza. Il sito presenta i lavori. Codice, prompt e materiali restano protetti dalle rispettive licenze.</p>
+<nav aria-label="Piè di pagina"><a href="../didabot/scuole/index.html">Per le scuole</a><a href="../ebook/index.html">Ebook</a><a href="../privacy/index.html">Privacy</a><a href="mailto:edoardo.salza@gmail.com">edoardo.salza@gmail.com</a></nav>
+</div></footer>
+</body>
+</html>
