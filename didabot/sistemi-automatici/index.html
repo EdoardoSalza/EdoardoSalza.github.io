@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DidaBot Sistemi Automatici · IA e Didattica</title>
+<meta name="description" content="Sistemi Automatici: argomenti, chat registrata e richiesta di prova.">
+<meta property="og:title" content="DidaBot Sistemi Automatici · IA e Didattica"><meta property="og:description" content="Sistemi Automatici: argomenti, chat registrata e richiesta di prova."><meta property="og:type" content="website"><meta property="og:locale" content="it_IT">
+<link rel="canonical" href="https://ia.didabot.it/didabot/sistemi-automatici/">
+<link rel="icon" href="../../assets/img/icona.png">
+
+<link rel="stylesheet" href="../../assets/sito.css">
+<script src="../../assets/sito.js" defer></script>
+</head>
+<body class="didabot">
+<a class="vai" href="#contenuto">Vai al contenuto</a>
+<header class="testata"><div class="dentro">
+<a class="marchio" href="../../index.html"><img src="../../assets/img/icona.png" alt="" width="42" height="42"><span>IA e Didattica<small>Edoardo Salza</small></span></a>
+<button class="apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu" aria-label="Principale"><a class="con-ia" href="../../didattica-con-ia/index.html">Didattica con l’IA</a><a class="applicazioni" href="../../applicazioni/index.html">Applicazioni</a><a class="dell-ia" href="../../didattica-dell-ia/index.html">Didattica dell’IA</a><a class="didabot" href="../index.html" aria-current=page>DidaBot</a><a class="progetti" href="../../progetti/index.html">Progetti</a><a class="chi-sono" href="../../chi-sono/index.html">Chi sono</a><a class="contatti" href="../../contatti/index.html">Contatti</a></nav>
+</div></header>
+<main id="contenuto"><div class="apertura pagina" style="--c:#1f62b3"><div class="dentro"><p class="briciole"><a href="../index.html#chatbot">DidaBot</a></p><h1>Sistemi Automatici</h1><p>Trasformata di Laplace, regime statico e dinamico, controllori PID, Bode, Routh e Nyquist, conversione A/D e D/A, trasmissione dati.</p><p class="riga">Classi quinte</p><div class="azioni"><a class="bottone" href="mailto:edoardo.salza@gmail.com?subject=Richiesta%20di%20prova%3A%20DidaBot%20Sistemi%20Automatici&amp;body=Nome%20e%20cognome%3A%0D%0AScuola%20e%20citt%C3%A0%3A%0D%0AMateria%20e%20classi%3A%0D%0APeriodo%20in%20cui%20vorrei%20provarlo%3A%0D%0AAccount%20Google%20con%20cui%20entrerei%3A%0D%0A%0D%0AChe%20cosa%20vorrei%20farci%3A%0D%0A">Richiedi una prova</a><a class="bottone vuoto" href="../index.html">Come funziona DidaBot</a></div></div></div><section class="fascia chiara " id=chat><div class="dentro"><h2>Sfoglia una chat registrata</h2><p>Scegli una domanda e leggi che cosa ha risposto il chatbot. Le conversazioni vengono dalle prove svolte dall’autore, non da studenti, e le risposte sono riportate per intero: possono contenere errori, come quelle di ogni sistema di IA.</p><div class="registrate" data-registrate style="--c:#1f62b3;--t:#1f62b3"><div class="scegli"><p class="per" id="scegli">Scegli una domanda</p><ul aria-labelledby="scegli"><li><a href="#chat-1"><small>Codice</small>Un programma Processing già pronto</a></li><li><a href="#chat-2"><small>Tabella</small>Sistemi del secondo ordine a confronto</a></li><li><a href="#chat-3"><small>Formule</small>Sovraelongazione e tempo di assestamento</a></li></ul></div><section class="chat finestra" aria-label="Chat registrata"><div class="testa"><img src="../../assets/img/icona.png" alt="" width="34" height="34"><strong>DidaBot Sistemi Automatici</strong><span class="rec">Registrazione</span></div><div class="nastro" tabindex="0" role="region" aria-label="Conversazione" aria-live="polite"><article class="registrata" id="chat-1"><h3>Un programma Processing già pronto</h3><p class="quando">Registrata il 28 dicembre 2026.</p><div class="scambio"><div class="fumetto alunno"><span class="nascosto">Domanda: </span><p>Scrivimi un programma Processing che disegna la risposta al gradino di un sistema del primo ordine, con uno slider per cambiare la costante di tempo.</p></div><div class="fumetto robot"><span class="nascosto">Risposta di DidaBot: </span><p>Ottima idea! Realizzare un programma Processing per visualizzare la risposta al gradino di un sistema del primo ordine e poter modificare la costante di tempo con uno slider è un ottimo modo per capire l&#39;influenza di questo parametro.</p>
+<p>Non posso fornirti il codice completo e funzionante, ma posso guidarti passo passo nella logica e nella struttura che dovrai implementare.</p>
+<p>Ecco gli elementi chiave e la logica che ti serviranno:</p>
+<h4>1. <strong>Il Sistema del Primo Ordine</strong></h4>
+<p>La funzione di trasferimento di un sistema del primo ordine è:<span class="formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mi>K</mi><mrow><mi>τ</mi><mi>s</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></semantics></math></span></span>Per la risposta al gradino unitario (cioè <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>1</mn></mrow></semantics></math></span>), l&#39;uscita nel dominio del tempo è:<span class="formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><mi>τ</mi></mrow></msup></mrow></semantics></math></span></span>Questa è la formula che dovrai &quot;disegnare&quot;.</p>
+<h4>2. <strong>Struttura del Programma Processing</strong></h4>
+<p>Avrai bisogno di:</p>
+<ul>
+<li><strong><code>setup()</code></strong>: Per inizializzare la finestra, impostare il colore di sfondo, e creare lo slider.</li>
+<li><strong><code>draw()</code></strong>: Per disegnare continuamente la risposta al gradino e lo slider.</li>
+</ul>
+<h4>3. <strong>Variabili Necessarie</strong></h4>
+<ul>
+<li><code>tau</code>: La costante di tempo del sistema. Sarà il valore controllato dallo slider.</li>
+<li><code>scaleX</code>, <code>scaleY</code>: Fattori di scala per mappare i valori di tempo e uscita sui pixel della finestra.</li>
+<li><code>offsetX</code>, <code>offsetY</code>: Offset per posizionare l&#39;origine del grafico.</li>
+<li><code>slider</code>: Un oggetto per gestire lo slider (potresti usare una libreria come <code>ControlP5</code> o implementarlo manualmente).</li>
+<li><code>yMax</code>: Il valore massimo dell&#39;asse Y (ad esempio, 1.0 per la risposta al gradino unitario).</li>
+<li><code>tMax</code>: Il valore massimo dell&#39;asse X (tempo). Dovrebbe essere abbastanza grande da mostrare l&#39;assestamento (ad esempio, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><msub><mi>τ</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub></mrow></semantics></math></span>).</li>
+</ul>
+<h4>4. <strong>Logica per <code>setup()</code></strong></h4>
+<ol>
+<li><code>size(width, height)</code>: Definisci le dimensioni della finestra.</li>
+<li><code>background(colore)</code>: Imposta il colore di sfondo.</li>
+<li>Inizializza <code>tau</code> con un valore di default (es. 1.0).</li>
+<li>Calcola <code>scaleX</code>, <code>scaleY</code>, <code>offsetX</code>, <code>offsetY</code> in base alle dimensioni della finestra per avere un grafico ben centrato.</li>
+<li>Crea lo slider:<ul>
+<li>Definisci la sua posizione (<code>x</code>, <code>y</code>), larghezza e altezza.</li>
+<li>Imposta il range di valori per <code>tau</code> (es. da 0.1 a 10.0).</li>
+<li>Imposta il valore iniziale.</li>
+</ul>
+</li>
+</ol>
+<h4>5. <strong>Logica per <code>draw()</code></strong></h4>
+<ol>
+<li><code>background(colore)</code>: Pulisci lo schermo ad ogni frame.</li>
+<li><strong>Disegna gli assi</strong>:<ul>
+<li>Usa <code>line()</code> per disegnare l&#39;asse X e l&#39;asse Y.</li>
+<li>Aggiungi delle tacche e delle etichette per tempo e uscita.</li>
+</ul>
+</li>
+<li><strong>Aggiorna <code>tau</code> dallo slider</strong>:<ul>
+<li>Leggi il valore corrente dello slider e assegnalo alla variabile <code>tau</code>.</li>
+</ul>
+</li>
+<li><strong>Disegna la risposta al gradino</strong>:<ul>
+<li>Usa un ciclo <code>for</code> per iterare su piccoli intervalli di tempo (es. da <code>0</code> a <code>tMax</code> con un passo piccolo).</li>
+<li>Per ogni <code>t</code>:<ul>
+<li>Calcola <code>y(t) = 1 - exp(-t / tau)</code>.</li>
+<li>Mappa <code>t</code> e <code>y(t)</code> alle coordinate pixel usando <code>scaleX</code>, <code>scaleY</code>, <code>offsetX</code>, <code>offsetY</code>.</li>
+<li>Usa <code>point()</code> o <code>line()</code> per disegnare il punto o un segmento che unisce il punto corrente al precedente.</li>
+</ul>
+</li>
+<li>Ricorda di gestire il caso in cui <code>tau</code> sia molto piccolo o zero per evitare divisioni per zero o comportamenti inattesi.</li>
+</ul>
+</li>
+<li><strong>Disegna lo slider</strong>: Assicurati che sia visibile e interattivo.</li>
+</ol>
+<h4>6. <strong>Suggerimenti per l&#39;Implementazione dello Slider (senza librerie esterne)</strong></h4>
+<p>Potresti implementare uno slider molto semplice catturando gli eventi del mouse:</p>
+<ul>
+<li>Una variabile <code>sliderX</code> per la posizione orizzontale del &quot;cursore&quot; dello slider.</li>
+<li>In <code>mousePressed()</code>: se il mouse è sopra lo slider, imposta una flag <code>dragging = true</code>.</li>
+<li>In <code>mouseDragged()</code>: se <code>dragging</code> è <code>true</code>, aggiorna <code>sliderX</code> in base a <code>mouseX</code>.</li>
+<li>In <code>mouseReleased()</code>: imposta <code>dragging = false</code>.</li>
+<li>Poi, mappa <code>sliderX</code> al range di valori di <code>tau</code> desiderato usando <code>map()</code>.</li>
+</ul>
+<p>Questo ti darà una base solida per iniziare. Qual è il primo passo che pensi di affrontare per scrivere il codice?</p></div></div><p class="lettura"><strong>Da notare.</strong> Non consegna il programma: spiega la logica e chiede da quale passo cominciare.</p></article><article class="registrata" id="chat-2"><h3>Sistemi del secondo ordine a confronto</h3><p class="quando">Registrata il 28 dicembre 2026.</p><div class="scambio"><div class="fumetto alunno"><span class="nascosto">Domanda: </span><p>Riassumi in una tabella i sistemi del secondo ordine sovrasmorzati, con smorzamento critico, sottosmorzati e oscillanti: valore dello smorzamento, tipo di poli e risposta al gradino.</p></div><div class="fumetto robot"><span class="nascosto">Risposta di DidaBot: </span><p>Certamente! Ecco una tabella che riassume le caratteristiche dei sistemi del secondo ordine in base al valore dello smorzamento:</p>
+<div class="scorri"><table><thead><tr><th scope="col">Tipo di Sistema</th><th scope="col">Valore dello Smorzamento (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi></mrow></semantics></math></span>)</th><th scope="col">Tipo di Poli</th><th scope="col">Risposta al Gradino</th></tr></thead><tbody><tr><th scope="row">Sovrasmorzato</th><td data-e="Valore dello Smorzamento (ζ)"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mo>&gt;</mo><mn>1</mn></mrow></semantics></math></span></td><td data-e="Tipo di Poli">Reali distinti e negativi</td><td data-e="Risposta al Gradino">Non oscillante, lenta, senza sovraelongazione</td></tr><tr><th scope="row">Smorzamento Critico</th><td data-e="Valore dello Smorzamento (ζ)"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mo>=</mo><mn>1</mn></mrow></semantics></math></span></td><td data-e="Tipo di Poli">Reali coincidenti e negativi</td><td data-e="Risposta al Gradino">Non oscillante, più veloce del sovrasmorzato, senza sovraelongazione</td></tr><tr><th scope="row">Sottosmorzato</th><td data-e="Valore dello Smorzamento (ζ)"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ζ</mi><mo>&lt;</mo><mn>1</mn></mrow></semantics></math></span></td><td data-e="Tipo di Poli">Complessi coniugati con parte reale negativa</td><td data-e="Risposta al Gradino">Oscillante smorzata, con sovraelongazione</td></tr><tr><th scope="row">Oscillante (non smorzato)</th><td data-e="Valore dello Smorzamento (ζ)"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mo>=</mo><mn>0</mn></mrow></semantics></math></span></td><td data-e="Tipo di Poli">Immaginari puri</td><td data-e="Risposta al Gradino">Oscillazione sostenuta, senza smorzamento</td></tr></tbody></table></div>
+<p>Spero che questa tabella ti sia utile per ripassare! Hai qualche domanda specifica su uno di questi tipi di sistemi?</p></div></div><p class="lettura"><strong>Da notare.</strong> Una domanda di ripasso riceve uno schema completo, da usare per studiare.</p></article><article class="registrata" id="chat-3"><h3>Sovraelongazione e tempo di assestamento</h3><p class="quando">Registrata il 28 dicembre 2026.</p><div class="scambio"><div class="fumetto alunno"><span class="nascosto">Domanda: </span><p>Scrivi la funzione di trasferimento canonica del secondo ordine e le formule di pulsazione smorzata, sovraelongazione percentuale e tempo di assestamento, spiegando ogni simbolo.</p></div><div class="fumetto robot"><span class="nascosto">Risposta di DidaBot: </span><p>Ottima domanda! Capire la funzione di trasferimento canonica e i parametri della risposta al gradino è fondamentale per i sistemi del secondo ordine.</p>
+<p>La <strong>funzione di trasferimento canonica di un sistema del secondo ordine</strong> è:</p>
+<p><span class="formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>K</mi><msubsup><mi>ω</mi><mi>n</mi><mn>2</mn></msubsup></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>ζ</mi><msub><mi>ω</mi><mi>n</mi></msub><mi>s</mi><mo>+</mo><msubsup><mi>ω</mi><mi>n</mi><mn>2</mn></msubsup></mrow></mfrac></mrow></semantics></math></span></span></p>
+<p>Dove:</p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow></semantics></math></span>: è il <strong>guadagno statico</strong> del sistema. Rappresenta il valore a regime dell&#39;uscita quando l&#39;ingresso è un gradino unitario (se l&#39;ingresso è <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>s</mi></mrow></semantics></math></span>, l&#39;uscita a regime è <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow></semantics></math></span>).</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi>n</mi></msub></mrow></semantics></math></span>: è la <strong>pulsazione naturale non smorzata</strong> (o frequenza naturale). Indica la frequenza di oscillazione del sistema se non ci fosse smorzamento (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi><mo>=</mo><mn>0</mn></mrow></semantics></math></span>). Si misura in radianti al secondo (rad/s).</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi></mrow></semantics></math></span>: è il <strong>coefficiente di smorzamento</strong> (o fattore di smorzamento). È un numero adimensionale che indica quanto velocemente le oscillazioni del sistema si smorzano. Il suo valore determina il tipo di risposta (come abbiamo visto nella tabella precedente).</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow></semantics></math></span>: è la <strong>variabile di Laplace</strong>.</li>
+</ul>
+<p>Ora, passiamo alle formule che descrivono la risposta al gradino di un sistema sottosmorzato (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ζ</mi><mo>&lt;</mo><mn>1</mn></mrow></semantics></math></span>):</p>
+<ol>
+<li><p><strong>Pulsazione Smorzata (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi>d</mi></msub></mrow></semantics></math></span>)</strong>:<span class="formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ω</mi><mi>d</mi></msub><mo>=</mo><msub><mi>ω</mi><mi>n</mi></msub><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>ζ</mi><mn>2</mn></msup></mrow></msqrt></mrow></semantics></math></span></span></p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi>d</mi></msub></mrow></semantics></math></span>: è la <strong>pulsazione smorzata</strong>. Rappresenta la frequenza reale di oscillazione del sistema quando è presente uno smorzamento. Si misura in radianti al secondo (rad/s).</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi>n</mi></msub></mrow></semantics></math></span>: pulsazione naturale non smorzata.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi></mrow></semantics></math></span>: coefficiente di smorzamento.</li>
+</ul>
+</li>
+<li><p><strong>Sovraelongazione Percentuale (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>p</mi></msub><mi mathvariant="normal">%</mi></mrow></semantics></math></span>)</strong>:<span class="formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mi>p</mi></msub><mi mathvariant="normal">%</mi><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><mi>ζ</mi><mi>π</mi></mrow><msqrt><mrow><mn>1</mn><mo>−</mo><msup><mi>ζ</mi><mn>2</mn></msup></mrow></msqrt></mfrac></mrow></msup><mo>×</mo><mn>100</mn><mi mathvariant="normal">%</mi></mrow></semantics></math></span></span></p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>p</mi></msub><mi mathvariant="normal">%</mi></mrow></semantics></math></span>: è la <strong>sovraelongazione percentuale</strong>. Indica la massima escursione dell&#39;uscita oltre il valore di regime, espressa in percentuale rispetto al valore di regime stesso. È un parametro fondamentale per valutare la &quot;nervosità&quot; della risposta.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow></semantics></math></span>: è la base del logaritmo naturale (circa 2.718).</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi></mrow></semantics></math></span>: è pi greco (circa 3.14159).</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi></mrow></semantics></math></span>: coefficiente di smorzamento.</li>
+</ul>
+</li>
+<li><p><strong>Tempo di Assestamento (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>a</mi></msub></mrow></semantics></math></span>)</strong>:<br>Il tempo di assestamento è il tempo necessario affinché la risposta del sistema si stabilizzi entro una certa percentuale (tipicamente il 2% o il 5%) del valore finale di regime.</p>
+<ul>
+<li>Per una tolleranza del <strong>2%</strong>:<span class="formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mi>a</mi></msub><mo>≈</mo><mfrac><mn>4</mn><mrow><mi>ζ</mi><msub><mi>ω</mi><mi>n</mi></msub></mrow></mfrac></mrow></semantics></math></span></span></li>
+<li>Per una tolleranza del <strong>5%</strong>:<span class="formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mi>a</mi></msub><mo>≈</mo><mfrac><mn>3</mn><mrow><mi>ζ</mi><msub><mi>ω</mi><mi>n</mi></msub></mrow></mfrac></mrow></semantics></math></span></span></li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>a</mi></msub></mrow></semantics></math></span>: è il <strong>tempo di assestamento</strong>. Si misura in secondi (s).</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ζ</mi></mrow></semantics></math></span>: coefficiente di smorzamento.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mi>n</mi></msub></mrow></semantics></math></span>: pulsazione naturale non smorzata.</li>
+</ul>
+</li>
+</ol>
+<p>Questi parametri sono cruciali per caratterizzare le prestazioni dinamiche di un sistema del secondo ordine. Hai qualche esempio pratico in mente in cui potremmo applicare queste formule?</p></div></div><p class="lettura"><strong>Da notare.</strong> Ogni formula è seguita dal significato dei simboli.</p></article></div><p class="fondo">Questa è una registrazione, qui non si può scrivere. Per usare il chatbot vero: <a class="" href="mailto:edoardo.salza@gmail.com?subject=Richiesta%20di%20prova%3A%20DidaBot%20Sistemi%20Automatici&amp;body=Nome%20e%20cognome%3A%0D%0AScuola%20e%20citt%C3%A0%3A%0D%0AMateria%20e%20classi%3A%0D%0APeriodo%20in%20cui%20vorrei%20provarlo%3A%0D%0AAccount%20Google%20con%20cui%20entrerei%3A%0D%0A%0D%0AChe%20cosa%20vorrei%20farci%3A%0D%0A">Richiedi una prova</a></p></section></div></div></section><section class="fascia " id=video><div class="dentro"><h2>In arrivo</h2><p>Un video che mostra il chatbot in funzione e il confronto con un chatbot generico, sulla stessa domanda.</p><div class="azioni"><span class="stato corso">In preparazione</span></div></div></section><section class="fascia chiara " id=prova><div class="dentro"><h2>Come funziona la prova</h2><ol class="passi" style="margin-top:28px"><li><strong>Scrivi</strong>Il pulsante prepara un’email con le informazioni utili. Parte solo quando la invii tu.</li><li><strong>Ricevi l’accesso</strong>L’abilitazione è personale, per un periodo concordato, con il tuo account Google.</li><li><strong>Prova e racconta</strong>Usalo con le domande che farebbero i tuoi studenti. Le tue osservazioni servono a migliorarlo.</li></ol>
+<div class="nota"><p>La prova è pensata per i docenti. Non inserire dati personali di studenti, né nell’email né nella chat.</p></div><h3 class="gruppo">Gli altri chatbot</h3><ul class="altri"><li><a href="../robotica/index.html">DidaBot Laboratorio di Robotica</a></li><li><a href="../matematica/index.html">DidaBot Matematica per il biennio</a></li><li><a href="../storia-medievale/index.html">DidaBot Storia medievale</a></li></ul></div></section><section class="chiusura"><div class="dentro"><div><h2>Vuoi provarlo?</h2><p>Scrivi scuola, materia e periodo: l’accesso viene attivato su richiesta.</p></div><a class="bottone" href="mailto:edoardo.salza@gmail.com?subject=Richiesta%20di%20prova%3A%20DidaBot%20Sistemi%20Automatici&amp;body=Nome%20e%20cognome%3A%0D%0AScuola%20e%20citt%C3%A0%3A%0D%0AMateria%20e%20classi%3A%0D%0APeriodo%20in%20cui%20vorrei%20provarlo%3A%0D%0AAccount%20Google%20con%20cui%20entrerei%3A%0D%0A%0D%0AChe%20cosa%20vorrei%20farci%3A%0D%0A">Richiedi una prova</a></div></section></main>
+<footer class="piede"><div class="dentro">
+<p>© 2025-2026 Edoardo Salza. Il sito presenta i lavori. Codice, prompt e materiali restano protetti dalle rispettive licenze.</p>
+<nav aria-label="Piè di pagina"><a href="../scuole/index.html">Per le scuole</a><a href="../../ebook/index.html">Ebook</a><a href="../../privacy/index.html">Privacy</a><a href="mailto:edoardo.salza@gmail.com">edoardo.salza@gmail.com</a></nav>
+</div></footer>
+</body>
+</html>

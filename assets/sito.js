@@ -62,6 +62,52 @@ document.documentElement.classList.add('js');
     mostra(0);
   });
 
+  // chat registrate: si sceglie la domanda e la risposta compare come nella chat vera (nessuna chiamata a un modello)
+  $$('[data-registrate]').forEach(box => {
+    const voci = $$('.scegli a', box), chat = $$('.registrata', box), nastro = $('.nastro', box), fermo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    let giro = 0;
+    const scopri = (c, n, subito) => {
+      const scambi = $$('.scambio', c), s = scambi[n], qui = ++giro, risposta = $('.robot', s);
+      $$('.avanti,.scrive', c).forEach(e => e.remove());
+      s.hidden = false; s.classList.toggle('arriva', !subito);
+      const finito = () => {
+        $$('.scrive', s).forEach(e => e.remove());
+        risposta.hidden = false;
+        $('.lettura', c).hidden = n + 1 < scambi.length;
+        if (n + 1 < scambi.length) {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'avanti'; b.textContent = `Continua la conversazione (${n + 2} di ${scambi.length})`;
+          b.onclick = () => { scopri(c, n + 1); nastro.focus({ preventScroll: true }); };
+          s.after(b);
+        }
+      };
+      if (subito || fermo) finito();
+      else {
+        risposta.hidden = true;
+        const p = document.createElement('div');
+        p.className = 'scrive'; p.setAttribute('aria-hidden', 'true'); p.innerHTML = '<i></i><i></i><i></i>';
+        s.append(p); setTimeout(() => { if (qui === giro) finito(); }, 800);
+      }
+      if (n) {
+        if (nastro.scrollHeight > nastro.clientHeight + 2) nastro.scrollTo({ top: s.offsetTop - nastro.offsetTop - 12, behavior: fermo ? 'auto' : 'smooth' });
+        else s.scrollIntoView({ block: 'start' });
+      }
+    };
+    const mostra = (n, subito) => {
+      voci.forEach((v, i) => i === n ? v.setAttribute('aria-current', 'true') : v.removeAttribute('aria-current'));
+      chat.forEach((c, i) => { c.hidden = i !== n; $$('.scambio', c).forEach(s => { s.hidden = true; }); });
+      $$('.avanti,.scrive', box).forEach(e => e.remove());
+      nastro.scrollTop = 0;
+      scopri(chat[n], 0, subito);
+    };
+    voci.forEach((v, i) => v.addEventListener('click', e => {
+      e.preventDefault(); mostra(i);
+      const f = $('.finestra', box);
+      if (f.getBoundingClientRect().top > innerHeight * .6 || innerWidth <= 940) f.scrollIntoView({ behavior: fermo ? 'auto' : 'smooth' });
+    }));
+    mostra(Math.max(0, voci.findIndex(v => v.hash === location.hash)), true);
+  });
+
   // filtri del catalogo
   $$('[data-filtri]').forEach(barra => {
     const voci = $$('[data-gruppi]'), blocchi = $$('[data-blocco]');

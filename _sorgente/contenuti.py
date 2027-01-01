@@ -3,7 +3,12 @@
 Per attivare il collegamento di un lavoro non ancora aperto a tutti basta cambiare
 il suo stato da RICHIESTA ad APERTA: il pulsante compare da solo.
 """
+import json, pathlib
+from urllib.parse import quote
+from confronto import confronti
+
 EMAIL = "edoardo.salza@gmail.com"
+EMAIL_PROVE = EMAIL   # indirizzo che riceve le richieste del pulsante «Richiedi una prova»
 SITO = "https://ia.didabot.it"   # deve corrispondere al file CNAME
 GH = "https://github.com/EdoardoSalza/"
 ART = "https://claude.ai/artifact/"
@@ -59,6 +64,18 @@ def repo(nome, testo=""):
 
 
 # ------------------------------------------------------------------ dialoghi
+def posta(oggetto, voce):
+    return f'<a href="mailto:{EMAIL}?subject={oggetto.replace(" ", "%20")}">{voce}</a>'
+
+
+def prova(nome="", classe="bottone"):
+    """Pulsante «Richiedi una prova»: prepara un'email gia' impostata, che parte solo se chi scrive la invia."""
+    oggetto = "Richiesta di prova: DidaBot" + (f" {nome}" if nome else "")
+    testo = ("Nome e cognome:\r\nScuola e città:\r\nMateria e classi:\r\n" + ("" if nome else "Chatbot che vorrei provare:\r\n")
+             + "Periodo in cui vorrei provarlo:\r\nAccount Google con cui entrerei:\r\n\r\nChe cosa vorrei farci:\r\n")
+    return f'<a class="{classe}" href="mailto:{EMAIL_PROVE}?subject={quote(oggetto)}&amp;body={quote(testo)}">Richiedi una prova</a>'
+
+
 def chat(nome, colore, domanda, risposta, lettura):
     return (f'<article class="chat" data-nome="{nome}" style="--t:{colore}"><h3><img src="/assets/img/icona.png" alt="">DidaBot {nome}</h3>'
             f'<div class="fumetto alunno"><span class="nascosto">Studente: </span>{domanda}</div>'
@@ -227,15 +244,83 @@ BOT = [("bot-robotica", "Laboratorio di Robotica", "robotica", "labrobotica", "C
        ("bot-storiamedievale", "Storia medievale", "storia", "storia-medievale", "Biennio e terzo anno", "Dalla caduta dell’Impero romano d’Occidente al basso Medioevo: istituzioni, economia, società.")]
 
 
+# pagina, colore, argomenti e, quando ci sara', video di ogni chatbot
+BOT_VIA = {"robotica": "robotica", "sistemi": "sistemi-automatici", "matematica": "matematica", "storia": "storia-medievale"}
+BOT_COLORE = {"robotica": "#b83a36", "sistemi": "#1f62b3", "matematica": "#237049", "storia": "#7646b4"}
+VIDEO = {}   # per esempio {"robotica": ("/assets/video/robotica.mp4", "/assets/video/robotica.webp", "/assets/video/robotica.vtt")}
+REGISTRAZIONI = json.loads((pathlib.Path(__file__).parent / "chat" / "registrazioni.json").read_text(encoding="utf-8"))
+MESI = "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split()
+
+
+def giorno(d):
+    a, m, g = d.split("-")
+    return f"{int(g)} {MESI[int(m) - 1]} {a}"
+
+
 def scheda_bot(ident, nome, img, sotto, classe, testo):
     a = f'<a href="https://{sotto}.didabot.it/">Apri il chatbot</a>' if BOT_APERTI else ""
+    via = BOT_VIA[img]
+    voce = "Sfoglia la chat registrata" if REGISTRAZIONI.get(via) else "Scopri il chatbot"
     return (f'<article class="scheda" id="{ident}"><img class="bassa" src="/assets/img/bot-{img}.webp" alt="Schermata iniziale di DidaBot {nome}, con la casella per scrivere e le domande suggerite" loading="lazy">'
-            f'<h3>{nome}</h3><p class="per">{classe}</p><p>{testo}</p><div class="giu"><span class="stato">Accesso su invito</span>{a}</div></article>')
+            f'<h3>{nome}</h3><p class="per">{classe}</p><p>{testo}</p><div class="giu"><a href="/didabot/{via}/">{voce}</a><span class="stato">Accesso su invito</span>{a}</div></article>')
+
+
+def registrate(nome, colore, voci):
+    """Le chat registrate: senza JavaScript si leggono una sotto l'altra, con JavaScript si sceglie la domanda."""
+    lista = "".join(f'<li><a href="#chat-{i}"><small>{v["tipo"]}</small>{v["titolo"]}</a></li>' for i, v in enumerate(voci, 1))
+    corpo = ""
+    for i, v in enumerate(voci, 1):
+        scambi = "".join(f'<div class="scambio"><div class="fumetto alunno"><span class="nascosto">Domanda: </span>{s["domanda"]}</div>'
+                         f'<div class="fumetto robot"><span class="nascosto">Risposta di DidaBot: </span>{s["risposta"]}</div></div>' for s in v["scambi"])
+        quando = f'Registrata il {giorno(v["data"])}' + (", con la versione precedente del chatbot" if v["precedente"] else "")
+        quanti = f'. Primi {len(v["scambi"])} scambi della conversazione' if len(v["scambi"]) > 1 else ""
+        corpo += (f'<article class="registrata" id="chat-{i}"><h3>{v["titolo"]}</h3><p class="quando">{quando}{quanti}.</p>{scambi}'
+                  f'<p class="lettura"><strong>Da notare.</strong> {v["nota"]}</p></article>')
+    return (f'<div class="registrate" data-registrate style="--c:{colore};--t:{colore}"><div class="scegli"><p class="per" id="scegli">Scegli una domanda</p><ul aria-labelledby="scegli">{lista}</ul></div>'
+            f'<section class="chat finestra" aria-label="Chat registrata"><div class="testa"><img src="/assets/img/icona.png" alt="" width="34" height="34"><strong>DidaBot {nome}</strong><span class="rec">Registrazione</span></div>'
+            f'<div class="nastro" tabindex="0" role="region" aria-label="Conversazione" aria-live="polite">{corpo}</div>'
+            f'<p class="fondo">Questa è una registrazione, qui non si può scrivere. Per usare il chatbot vero: {prova(nome, "")}</p></section></div>')
+
+
+def video(img, nome):
+    if img not in VIDEO:
+        return ""
+    film, fermo, testi = VIDEO[img]
+    return (f'<figure><video controls preload="none" poster="{fermo}" src="{film}"><track kind="captions" srclang="it" label="Italiano" src="{testi}" default></video>'
+            f'<figcaption>DidaBot {nome} in funzione.</figcaption></figure>')
+
+
+def pagina_bot(ident, nome, img, sotto, classe, testo):
+    via, colore = BOT_VIA[img], BOT_COLORE[img]
+    voci = REGISTRAZIONI.get(via)
+    if voci:
+        prima = ('<h2>Sfoglia una chat registrata</h2><p>Scegli una domanda e leggi che cosa ha risposto il chatbot. Le conversazioni vengono dalle prove svolte dall’autore, non da studenti, '
+                 'e le risposte sono riportate per intero: possono contenere errori, come quelle di ogni sistema di IA.</p>' + registrate(nome, colore, voci))
+    else:
+        prima = ('<h2>Da dove si comincia</h2><p>All’apertura il chatbot propone alcune domande. Queste sono quattro di quelle sull’Alto Medioevo.</p>'
+                 f'<div class="grande"><ul class="domande">' + "".join(f"<li>{d}</li>" for d in STORIA_DOMANDE) + '</ul>'
+                 f'<figure><img src="/assets/img/bot-{img}.webp" alt="Schermata iniziale di DidaBot {nome}, con la casella per scrivere e le domande suggerite"><figcaption>La schermata iniziale.</figcaption></figure></div>'
+                 '<div class="nota"><p><strong>In preparazione.</strong> La chat registrata di questo chatbot arriverà con le prossime prove.</p></div>')
+    film = video(img, nome)
+    vedi = f'<h2>Vedilo in funzione</h2>{film}' if film else ('<h2>In arrivo</h2><p>Un video che mostra il chatbot in funzione e il confronto con un chatbot generico, sulla stessa domanda.</p>'
+                                                            '<div class="azioni"><span class="stato corso">In preparazione</span></div>')
+    altri = "".join(f'<li><a href="/didabot/{BOT_VIA[b[2]]}/">DidaBot {b[1]}</a></li>' for b in BOT if b[0] != ident)
+    return (f'<div class="apertura pagina" style="--c:{colore}"><div class="dentro"><p class="briciole"><a href="/didabot/#chatbot">DidaBot</a></p><h1>{nome}</h1>'
+            f'<p>{testo}</p><p class="riga">{classe}</p><div class="azioni">{prova(nome)}<a class="bottone vuoto" href="/didabot/">Come funziona DidaBot</a></div></div></div>'
+            + fascia(prima, ident="chat", chiara=True)
+            + fascia(vedi, ident="video")
+            + fascia(PROVA_PASSI + f'<h3 class="gruppo">Gli altri chatbot</h3><ul class="altri">{altri}</ul>', ident="prova", chiara=True)
+            + f'<section class="chiusura"><div class="dentro"><div><h2>Vuoi provarlo?</h2><p>Scrivi scuola, materia e periodo: l’accesso viene attivato su richiesta.</p></div>{prova(nome)}</div></section>')
+
+
+STORIA_DOMANDE = ["Che cosa cambia con la caduta dell’Impero romano d’Occidente?", "Chi era Carlo Magno e perché è importante?", "Come funzionava il sistema feudale?", "Che ruolo avevano i monasteri?"]
+PROVA_PASSI = '''<h2>Come funziona la prova</h2><ol class="passi" style="margin-top:28px"><li><strong>Scrivi</strong>Il pulsante prepara un’email con le informazioni utili. Parte solo quando la invii tu.</li><li><strong>Ricevi l’accesso</strong>L’abilitazione è personale, per un periodo concordato, con il tuo account Google.</li><li><strong>Prova e racconta</strong>Usalo con le domande che farebbero i tuoi studenti. Le tue osservazioni servono a migliorarlo.</li></ol>
+<div class="nota"><p>La prova è pensata per i docenti. Non inserire dati personali di studenti, né nell’email né nella chat.</p></div>'''
 
 
 DIDABOT = apertura("🤖", "DidaBot", "Un ambiente dedicato alla scuola, in cui gli studenti usano l’intelligenza artificiale attraverso chatbot maieutici: controllati, personalizzabili e con la tutela dei dati prevista dal progetto.",
     [("#chatbot", "I quattro chatbot"), ("#dialoghi", "Come rispondono"), ("#bot-studio", "DidaBot Studio"), ("#template", "Il modello"), ("#prompt", "Il prompt"), ("#attivazione", "Attivazione"), ("/didabot/scuole/", "Per le scuole")]) + fascia(
-    '<h2>Perché non basta un chatbot qualsiasi</h2><p>Un assistente generico dà la risposta. DidaBot delimita il dialogo tra studente e modello, così che resti dentro la materia e dentro un metodo.</p>'
+    '<h2>Perché non basta un chatbot qualsiasi</h2><p>Un assistente generico risponde su tutto e, senza impostazioni particolari, non segue il metodo del docente. DidaBot delimita il dialogo tra studente e modello, così che resti dentro la materia e dentro un metodo.</p>'
     + griglia(
         scheda("Resta sulla materia", "Ogni chatbot ha un ambito dichiarato. Le richieste fuori tema vengono riportate agli argomenti del corso."),
         scheda("Guida, non risolve", "Il prompt di sistema chiede di scomporre i problemi, dare indizi e porre una domanda alla volta."),
@@ -244,7 +329,8 @@ DIDABOT = apertura("🤖", "DidaBot", "Un ambiente dedicato alla scuola, in cui 
         scheda("Aiuta a cominciare", "Propone domande pronte e, durante la chat, ne genera altre a partire da ciò di cui si sta parlando."),
         scheda("Riduce i dati al minimo", "L’ambiente è progettato per la minimizzazione: la conversazione non viene archiviata dal chatbot.", altro='<a href="/didabot/scuole/#dati">Quali dati</a>'))
     + '<div class="nota"><p><strong>A che punto siamo.</strong> DidaBot non è ancora stato testato con studenti e docenti. Le misure di sicurezza e privacy vanno verificate dall’Istituto prima dell’adozione.</p></div>') + fascia(
-    '<h2>I quattro chatbot di esempio</h2><p>Stessa interfaccia, un colore per materia.</p>' + griglia(*[scheda_bot(*b) for b in BOT], due=True), ident="chatbot", chiara=True) + fascia(
+    '<h2>I quattro chatbot di esempio</h2><p>Stessa interfaccia, un colore per materia.</p>' + griglia(*[scheda_bot(*b) for b in BOT], due=True)
+    + f'<div class="azioni">{prova()}</div>', ident="chatbot", chiara=True) + fascia(
     f'''<div class="dialogo"><div><h2>Come rispondono</h2><p>Ogni chatbot viene provato con le stesse richieste: una spiegazione, un esercizio, un codice con errori, la domanda “dammi la soluzione”.</p>
 <p>Le prove servono anche a trovare i difetti: in alcune risposte il bot ha svolto troppo, per esempio un intero esercizio di stabilità. Da lì parte la correzione del prompt.</p>
 <p class="per">{FONTE} Gli esempi non sono risultati certificati né una sperimentazione didattica.</p><a class="bottone vuoto" href="/progetto/">Leggi il metodo</a></div>{DIALOGHI}</div>
@@ -253,7 +339,7 @@ DIDABOT = apertura("🤖", "DidaBot", "Un ambiente dedicato alla scuola, in cui 
 <tr><th scope="row">Esercizio</th><td>Passaggi scomposti, senza il risultato finale già pronto</td></tr>
 <tr><th scope="row">Errore da trovare</th><td>Indicazione del punto critico, non della correzione</td></tr>
 <tr><th scope="row">Insistenza</th><td>Alla richiesta ripetuta della soluzione, un nuovo indizio</td></tr>
-<tr><th scope="row">Fuori tema</th><td>Ritorno cortese agli argomenti del corso</td></tr></tbody></table></div>''', ident="dialoghi") + fascia(
+<tr><th scope="row">Fuori tema</th><td>Ritorno cortese agli argomenti del corso</td></tr></tbody></table></div>''', ident="dialoghi") + (fascia('<h2>La stessa domanda, due risposte</h2>' + confronti(), ident="confronto", chiara=True) if confronti() else "") + fascia(
     '''<h2>DidaBot Studio</h2><p>La piattaforma per i docenti che vogliono creare un chatbot senza scrivere codice, e condividerlo subito con un link.</p>
 <ol class="passi"><li><strong>Identità</strong>Nome, materia, classe e tono. Ci sono modelli già pronti per disciplina.</li><li><strong>Didattica</strong>Metodo di insegnamento e tipo di interazione: maieutica, ripasso, esercizio guidato. Si aggiungono i propri materiali.</li><li><strong>Funzioni e accesso</strong>Che cosa può fare il chatbot e chi può entrare.</li><li><strong>Rivedi e pubblica</strong>Si prova in anteprima, poi si condivide.</li></ol>'''
     + '<div style="height:32px"></div>' + griglia(
@@ -382,11 +468,9 @@ CHI = apertura("👋", "Chi sono", "Mi chiamo Edoardo Salza. Ho una laurea in In
     "Lavoriamo insieme?", "Collaborazioni, interventi di formazione e progetti con scuole, case editrici ed enti.", "/contatti/", "Contatti")
 
 # ------------------------------------------------------------------ contatti, ebook, privacy
-def posta(oggetto, voce):
-    return f'<a href="mailto:{EMAIL}?subject={oggetto.replace(" ", "%20")}">{voce}</a>'
-
 CONTATTI = apertura("✉️", "Contatti", f'Per informazioni, dimostrazioni e collaborazioni: <a href="mailto:{EMAIL}">{EMAIL}</a>') + fascia(
     '<h2>Di che cosa possiamo parlare</h2><p>Bastano due righe per descrivere l’idea.</p>' + griglia(
+        scheda("Docenti", "Vuoi provare uno dei quattro chatbot? L’accesso si attiva su richiesta, per un periodo concordato.", altro=prova(classe="")),
         scheda("Scuole", "Una dimostrazione, un chatbot configurato sulla programmazione del docente, una prima sperimentazione in classe con la documentazione per Dirigente e DPO.", altro=posta("DidaBot per la scuola", "Scrivi per la tua scuola")),
         scheda("Enti di formazione", "Corsi per docenti: come funziona l’IA, progettazione di chatbot, prompt, protezione dei dati, valutazione.", altro=posta("Formazione docenti", "Proponi un corso")),
         scheda("Case editrici", "Un chatbot costruito sui contenuti di un testo scolastico, per seguire lo studente capitolo per capitolo. Pubblicazioni sull’IA nella didattica.", altro=posta("Collaborazione editoriale", "Proponi una collaborazione")),
@@ -415,6 +499,7 @@ PAGINE = [
     dict(via="/didattica-dell-ia/", sezione="dell-ia", titolo="Didattica dell’IA", descrizione="Corsi e presentazioni per capire come funziona l’intelligenza artificiale e insegnarla.", corpo=DELL_IA),
     dict(via="/didabot/", sezione="didabot", titolo="DidaBot", descrizione="Chatbot maieutici per la scuola, DidaBot Studio e il modello per crearne di nuovi.", corpo=DIDABOT),
     dict(via="/didabot/scuole/", sezione="didabot", titolo="DidaBot per le scuole", descrizione="Passi, dati trattati, norme e documenti per un Istituto che valuta DidaBot.", corpo=SCUOLE),
+    *[dict(via=f"/didabot/{BOT_VIA[b[2]]}/", sezione="didabot", titolo=f"DidaBot {b[1]}", descrizione=f"{b[1]}: argomenti, chat registrata e richiesta di prova.", corpo=pagina_bot(*b)) for b in BOT],
     dict(via="/progetto/", sezione="didabot", titolo="Il metodo di DidaBot", descrizione="Maieutica, scomposizione, feedback guidato e aderenza al programma.", corpo=METODO),
     dict(via="/progetti/", sezione="progetti", titolo="Progetti", descrizione="LaserMind: Gemini, visione artificiale e un robot laser per un gioco di deduzione.", corpo=PROGETTI),
     dict(via="/chi-sono/", sezione="", titolo="Chi sono", descrizione="Edoardo Salza, ingegnere elettronico, laureato in Lettere e docente.", corpo=CHI),
