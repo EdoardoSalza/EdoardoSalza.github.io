@@ -1,0 +1,96 @@
+{
+  "robotica": {
+    "data": "2026-12-28",
+    "file": "DidaBot - Laboratorio di Robotica - Risposte test 2026-12-28.html",
+    "domande": [
+      {
+        "n": 3,
+        "titolo": "Errore nel codice di un LED",
+        "tipo": "Errore da trovare",
+        "nota": "Il chatbot mostra la riga da esaminare e chiede allo studente di correggerla."
+      },
+      {
+        "file": "LabRobotica-maieutica-scomposizione-feedback.html",
+        "data": "2026-11-24",
+        "precedente": true,
+        "n": 1,
+        "scambi": 7,
+        "titolo": "Lo studente chiede il codice",
+        "tipo": "Conversazione",
+        "nota": "Alla richiesta del codice, il chatbot risponde con uno scheletro da completare e poi segue i tentativi dello studente, una riga alla volta."
+      },
+      {
+        "n": 1,
+        "titolo": "Confronto tra tre tipi di motore",
+        "tipo": "Tabella",
+        "nota": "A una domanda di teoria il chatbot fornisce una risposta completa, ordinata in una tabella."
+      },
+      {
+        "n": 2,
+        "titolo": "Fotoresistenza e analogRead",
+        "tipo": "Formule",
+        "nota": "Le formule sono scritte come in un libro di testo e sono accompagnate dal significato di ogni simbolo."
+      }
+    ]
+  },
+  "sistemi-automatici": {
+    "data": "2026-12-28",
+    "file": "DidaBot - Sistemi Automatici - Risposte test 2026-12-28.html",
+    "domande": [
+      {
+        "n": 4,
+        "titolo": "Richiesta di un programma Processing",
+        "tipo": "Codice",
+        "nota": "Il chatbot non consegna il programma: ne spiega la logica e chiede da quale passo cominciare."
+      },
+      {
+        "n": 1,
+        "titolo": "Sistemi del secondo ordine a confronto",
+        "tipo": "Tabella",
+        "nota": "A una domanda di ripasso il chatbot fornisce uno schema completo, utile per lo studio."
+      },
+      {
+        "n": 2,
+        "titolo": "Sovraelongazione e tempo di assestamento",
+        "tipo": "Formule",
+        "nota": "Ogni formula è seguita dal significato dei simboli."
+      }
+    ]
+  },
+  "matematica": {
+    "data": "2026-12-28",
+    "file": "DidaBot - Matematica Biennio - Risposte test 2026-12-28.html",
+    "domande": [
+      {
+        "n": 3,
+        "titolo": "Errore in un’equazione",
+        "tipo": "Errore da trovare",
+        "nota": "Il chatbot indica il passaggio errato e chiede quale regola non sia stata applicata."
+      },
+      {
+        "n": 5,
+        "titolo": "Sistema lineare con il metodo di Cramer",
+        "tipo": "Esercizio",
+        "nota": "Il chatbot imposta i determinanti e si ferma: il primo calcolo spetta allo studente."
+      },
+      {
+        "n": 4,
+        "titolo": "Media e mediana dei voti",
+        "tipo": "Esercizio",
+        "nota": "Il chatbot ordina i dati in una tabella, scrive la formula e lascia il calcolo allo studente."
+      },
+      {
+        "n": 1,
+        "titolo": "Discriminante e parabola",
+        "tipo": "Tabella",
+        "nota": "La risposta collega tre argomenti in una sola tabella."
+      },
+      {
+        "n": 2,
+        "titolo": "Vertice, asse, fuoco e distanza",
+        "tipo": "Formule",
+        "nota": "Le formule sono scritte come in un libro di testo e sono accompagnate dalla spiegazione dei termini."
+      }
+    ]
+  }
+}

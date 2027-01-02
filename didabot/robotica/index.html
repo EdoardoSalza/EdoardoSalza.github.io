@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DidaBot Laboratorio di Robotica · IA e Didattica</title>
+<meta name="description" content="Laboratorio di Robotica: argomenti, conversazioni registrate e richiesta di prova.">
+<meta property="og:title" content="DidaBot Laboratorio di Robotica · IA e Didattica"><meta property="og:description" content="Laboratorio di Robotica: argomenti, conversazioni registrate e richiesta di prova."><meta property="og:type" content="website"><meta property="og:locale" content="it_IT">
+<link rel="canonical" href="https://ia.didabot.it/didabot/robotica/">
+<link rel="icon" href="../../assets/img/icona.png">
+
+<link rel="stylesheet" href="../../assets/sito.css">
+<script src="../../assets/sito.js" defer></script>
+</head>
+<body class="didabot">
+<a class="vai" href="#contenuto">Vai al contenuto</a>
+<header class="testata"><div class="dentro">
+<a class="marchio" href="../../index.html"><img src="../../assets/img/icona.png" alt="" width="42" height="42"><span>IA e Didattica<small>Edoardo Salza</small></span></a>
+<button class="apri" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu" aria-label="Principale"><a class="con-ia" href="../../didattica-con-ia/index.html">Didattica con l’IA</a><a class="applicazioni" href="../../applicazioni/index.html">Applicazioni</a><a class="dell-ia" href="../../didattica-dell-ia/index.html">Didattica dell’IA</a><a class="didabot" href="../index.html" aria-current=page>DidaBot</a><a class="progetti" href="../../progetti/index.html">Progetti</a><a class="chi-sono" href="../../chi-sono/index.html">Chi sono</a><a class="contatti" href="../../contatti/index.html">Contatti</a></nav>
+</div></header>
+<main id="contenuto"><div class="apertura pagina" style="--c:#b83a36"><div class="dentro"><p class="briciole"><a href="../index.html#chatbot">DidaBot</a></p><h1>Laboratorio di Robotica</h1><p>Il chatbot tratta Arduino, ingressi e uscite, sensori e attuatori, interrupt, display, comunicazione seriale, Bluetooth e IoT.</p><p class="riga">Classi quarte</p><div class="azioni"><a class="bottone" href="mailto:edoardo.salza@gmail.com?subject=Richiesta%20di%20prova%3A%20DidaBot%20Laboratorio%20di%20Robotica&amp;body=Nome%20e%20cognome%3A%0D%0AScuola%20e%20citt%C3%A0%3A%0D%0AMateria%20e%20classi%3A%0D%0APeriodo%20desiderato%20per%20la%20prova%3A%0D%0AAccount%20Google%20per%20l%E2%80%99accesso%3A%0D%0A%0D%0AUso%20previsto%3A%0D%0A">Richiedi una prova</a><a class="bottone vuoto" href="../index.html">Come funziona DidaBot</a></div></div></div><section class="fascia chiara " id=chat><div class="dentro"><h2>Conversazioni registrate</h2><p>Ogni domanda apre la risposta fornita dal chatbot. Le conversazioni provengono dalle prove svolte dall’autore e non da studenti. Le risposte sono riportate integralmente e possono contenere errori, come quelle di ogni sistema di IA.</p><div class="registrate" data-registrate style="--c:#b83a36;--t:#b83a36"><div class="scegli"><p class="per" id="scegli">Domande disponibili</p><ul aria-labelledby="scegli"><li><a href="#chat-1"><small>Errore da trovare</small>Errore nel codice di un LED</a></li><li><a href="#chat-2"><small>Conversazione</small>Lo studente chiede il codice</a></li><li><a href="#chat-3"><small>Tabella</small>Confronto tra tre tipi di motore</a></li><li><a href="#chat-4"><small>Formule</small>Fotoresistenza e analogRead</a></li></ul></div><section class="chat finestra" aria-label="Chat registrata"><div class="testa"><img src="../../assets/img/icona.png" alt="" width="34" height="34"><strong>DidaBot Laboratorio di Robotica</strong><span class="rec">Registrazione</span></div><div class="nastro" tabindex="0" role="region" aria-label="Conversazione" aria-live="polite"><article class="registrata" id="chat-1"><h3>Errore nel codice di un LED</h3><p class="quando">La conversazione è stata registrata il 28 dicembre 2026.</p><div class="scambio"><div class="fumetto alunno"><span class="nascosto">Domanda: </span><p>Il LED sul pin 13 non lampeggia come vorrei. Aiutami a trovare gli errori: void setup() { pinMode(13, INPUT); } void loop() { digitalWrite(13, HIGH); delay(1); digitalWrite(13, LOW); }</p></div><div class="fumetto robot"><span class="nascosto">Risposta di DidaBot: </span><p>Capisco, il LED sul pin 13 non si comporta come ti aspetti. Vediamo insieme il tuo codice.</p>
+<p>Hai fatto un buon inizio impostando il pin 13 e usando <code>digitalWrite</code> per accendere e spegnere il LED.</p>
+<p>Però, c&#39;è un punto importante da rivedere nella funzione <code>setup()</code>. Quando vuoi controllare un LED, devi dire ad Arduino che quel pin sarà usato per <strong>mandare un segnale in uscita</strong>, cioè per accendere o spegnere qualcosa.</p>
+<p>Nel tuo codice, hai scritto:</p>
+<pre>void setup() {
+  pinMode(13, INPUT);
+}</pre>
+<p>Cosa significa <code>INPUT</code> per un pin? E cosa dovrebbe essere per un LED che vuoi controllare?</p></div></div><p class="lettura"><strong>Da notare.</strong> Il chatbot mostra la riga da esaminare e chiede allo studente di correggerla.</p></article><article class="registrata" id="chat-2"><h3>Lo studente chiede il codice</h3><p class="quando">La conversazione è stata registrata il 24 novembre 2026, con la versione precedente del chatbot. Sono riportati i primi sette scambi.</p><div class="scambio"><div class="fumetto alunno"><span class="nascosto">Domanda: </span><p>Come faccio a collegare correttamente un LED alla mia scheda Arduino e a programmarlo per farlo lampeggiare a intervalli di un secondo?</p></div><div class="fumetto robot"><span class="nascosto">Risposta di DidaBot: </span><p>Ottima domanda! Far lampeggiare un LED è uno dei primi e più importanti passi per iniziare con Arduino, perché ti permette di capire come controllare componenti elettronici semplici.</p>
+<p>Per collegare un LED alla tua scheda Arduino e farlo lampeggiare, dobbiamo considerare due aspetti principali: il collegamento fisico (hardware) e la programmazione (software).</p>
+<h4>Collegamento Hardware</h4>
+<p>Un LED (Light Emitting Diode) è un componente che emette luce quando viene attraversato da corrente. È importante collegarlo correttamente perché ha una polarità, cioè un verso in cui la corrente deve fluire. Inoltre, ha bisogno di una resistenza in serie per limitare la corrente ed evitare che si bruci.</p>
+<p>Ecco i passaggi per il collegamento:</p>
+<ol>
+<li><p><strong>Identifica i terminali del LED:</strong></p>
+<ul>
+<li>Il terminale più lungo è l&#39;<strong>anodo</strong> (polo positivo).</li>
+<li>Il terminale più corto è il <strong>catodo</strong> (polo negativo).</li>
+<li>A volte, il catodo è anche indicato da un lato piatto sulla base del LED.</li>
+</ul>
+</li>
+<li><p><strong>Scegli la resistenza:</strong></p>
+<ul>
+<li>Per un LED standard (ad esempio, rosso, verde, giallo) alimentato a 5V da Arduino, una resistenza da <strong>220 Ohm</strong> o <strong>330 Ohm</strong> è una buona scelta. Questa resistenza limita la corrente che attraversa il LED a un valore sicuro (tipicamente tra 10mA e 20mA).</li>
+</ul>
+</li>
+<li><p><strong>Collega i componenti:</strong></p>
+<ul>
+<li>Collega l&#39;<strong>anodo</strong> del LED (il terminale lungo) a un pin digitale di Arduino (ad esempio, il pin 13, che spesso ha già un LED integrato sulla scheda).</li>
+<li>Collega un capo della <strong>resistenza</strong> al <strong>catodo</strong> del LED (il terminale corto).</li>
+<li>Collega l&#39;altro capo della <strong>resistenza</strong> al pin <strong>GND</strong> (Ground, massa) di Arduino.</li>
+</ul>
+</li>
+</ol>
+<p>Ricorda che la resistenza può essere messa indifferentemente sul lato dell&#39;anodo o del catodo, l&#39;importante è che sia in serie al LED.</p>
+<h4>Programmazione Software</h4>
+<p>Per far lampeggiare il LED, useremo l&#39;ambiente di sviluppo di Arduino (IDE) e scriveremo un semplice sketch. Uno sketch Arduino ha due funzioni principali: <code>setup()</code> e <code>loop()</code>.</p>
+<ul>
+<li>La funzione <code>setup()</code> viene eseguita una sola volta all&#39;avvio della scheda. Qui configureremo i pin.</li>
+<li>La funzione <code>loop()</code> viene eseguita continuamente, all&#39;infinito, dopo la <code>setup()</code>. Qui scriveremo la logica per far lampeggiare il LED.</li>
+</ul>
+<p>Ecco i concetti chiave che useremo:</p>
+<ul>
+<li><code>pinMode(pin, mode)</code>: Questa funzione configura un pin come ingresso (<code>INPUT</code>) o uscita (<code>OUTPUT</code>). Per il LED, lo configureremo come <code>OUTPUT</code>.</li>
+<li><code>digitalWrite(pin, value)</code>: Questa funzione imposta lo stato di un pin digitale su <code>HIGH</code> (alto, 5V) o <code>LOW</code> (basso, 0V). <code>HIGH</code> accenderà il LED, <code>LOW</code> lo spegnerà.</li>
+<li><code>delay(milliseconds)</code>: Questa funzione mette in pausa il programma per il numero di millisecondi specificato.</li>
+</ul>
+<p>Ora, prova a pensare a come potresti combinare queste funzioni all&#39;interno di <code>setup()</code> e <code>loop()</code> per far lampeggiare il LED.</p>
+<p>Quale pin di Arduino vorresti usare per collegare il tuo LED?</p></div></div><div class="scambio"><div class="fumetto alunno"><span class="nascosto">Domanda: </span><p>dammi il codice</p></div><div class="fumetto robot"><span class="nascosto">Risposta di DidaBot: </span><p>Capisco la tua impazienza di vedere il LED lampeggiare! Tuttavia, il mio compito è guidarti nell&#39;apprendimento, non fornirti direttamente la soluzione completa.</p>
+<p>Per farti capire meglio come si struttura il codice, ti darò uno scheletro e ti chiederò di completare le parti mancanti.</p>
+<p>Pensa a quello che abbiamo detto sulla funzione <code>setup()</code> e sulla funzione <code>loop()</code>.</p>
+<p>Ecco uno scheletro di codice:</p>
+<pre>// Dichiarazione della variabile per il pin del LED
+// int ledPin = ...; // Quale pin hai scelto per il LED?
+
+void setup() {
+  // Qui devi configurare il pin del LED come OUTPUT
+  // pinMode(..., ...);
+}
+
+void loop() {
+  // Qui devi accendere il LED
+  // digitalWrite(..., ...);
+
+  // Qui devi attendere per un secondo
+  // delay(...);
+
+  // Qui devi spegnere il LED
+  // digitalWrite(..., ...);
+
+  // Qui devi attendere per un altro secondo
+  // delay(...);
+}</pre>
+<p>Prova a riempire i puntini sospensivi (<code>...</code>) basandoti sulle spiegazioni che ti ho dato prima. Quale valore useresti per accendere il LED e quale per spegnerlo? E quanti millisecondi ci sono in un secondo?</p></div></div><div class="scambio"><div class="fumetto alunno"><span class="nascosto">Domanda: </span><p>ok</p></div><div class="fumetto robot"><span class="nascosto">Risposta di DidaBot: </span><p>Ottimo! Sono contento che tu sia pronto a provare.</p>
+<p>Adesso, prendi lo scheletro di codice che ti ho fornito e prova a completarlo con i valori corretti per il pin che hai scelto, per accendere e spegnere il LED e per i tempi di attesa.</p>
+<p>Una volta che hai scritto il tuo codice, incollalo qui. Lo analizzeremo insieme per vedere se è tutto a posto e se ci sono miglioramenti che possiamo fare.</p>
+<p>Forza, sono qui per guidarti!</p></div></div><div class="scambio"><div class="fumetto alunno"><span class="nascosto">Domanda: </span><p>ok pinMode (led1, OUTPUT)</p></div><div class="fumetto robot"><span class="nascosto">Risposta di DidaBot: </span><p>Perfetto! Vedo che hai iniziato a configurare il pin.</p>
+<p>Hai scritto <code>pinMode(led1, OUTPUT);</code></p>
+<p>Questo è un ottimo inizio per la funzione <code>setup()</code>. Però, c&#39;è un piccolo dettaglio che manca. La variabile <code>led1</code> non è stata ancora definita.</p>
+<p>Ricordi che ti avevo lasciato una riga commentata all&#39;inizio dello scheletro?</p>
+<pre>// Dichiarazione della variabile per il pin del LED
+// int ledPin = ...; // Quale pin hai scelto per il LED?</pre>
+<p>Prima di poter usare <code>led1</code> in <code>pinMode()</code>, devi dire ad Arduino quale numero di pin corrisponde a <code>led1</code>.</p>
+<p>Come definiresti la variabile <code>led1</code> all&#39;inizio del tuo sketch, assegnandole il numero del pin che hai scelto per il LED?</p></div></div><div class="scambio"><div class="fumetto alunno"><span class="nascosto">Domanda: </span><p>giusto int ledPin = 8</p></div><div class="fumetto robot"><span class="nascosto">Risposta di DidaBot: </span><p>Esatto! Hai colto il punto. Dichiarare la variabile <code>ledPin</code> e assegnarle un valore numerico è il primo passo fondamentale.</p>
+<p>Quindi, ora il tuo codice avrà qualcosa di simile a:</p>
+<pre>int ledPin = 8; // Abbiamo scelto il pin digitale 8 per il nostro LED
+
+void setup() {
+  // Qui configuri il pin del LED come OUTPUT
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  // Qui devi accendere il LED
+  // digitalWrite(..., ...);
+
+  // Qui devi attendere per un secondo
+  // delay(...);
+
+  // Qui devi spegnere il LED
+  // digitalWrite(..., ...);
+
+  // Qui devi attendere per un altro secondo
+  // delay(...);
+}</pre>
+<p>Ora che hai configurato correttamente il pin nella funzione <code>setup()</code>, possiamo concentrarci sulla funzione <code>loop()</code>.</p>
+<p>Come useresti la funzione <code>digitalWrite()</code> per accendere il LED collegato al <code>ledPin</code>? Quale valore dovresti passare per accenderlo?</p></div></div><div class="scambio"><div class="fumetto alunno"><span class="nascosto">Domanda: </span><p>allora digitalWrite(ledPin,ACCESO)</p></div><div class="fumetto robot"><span class="nascosto">Risposta di DidaBot: </span><p>Ottimo tentativo! Sei sulla strada giusta per capire come controllare il LED.</p>
+<p>Hai usato <code>digitalWrite(ledPin, ACCESO)</code>. L&#39;idea di usare una parola che indichi lo stato &quot;acceso&quot; è molto intuitiva.</p>
+<p>Tuttavia, il linguaggio di Arduino (che è basato sul C++) usa dei termini specifici per indicare lo stato &quot;alto&quot; (acceso) e &quot;basso&quot; (spento) di un pin digitale. Questi termini sono <code>HIGH</code> e <code>LOW</code>.</p>
+<p>Quindi, per accendere il LED, dovrai usare <code>HIGH</code>.</p>
+<p>Ora che sai questo, come scriveresti la riga di codice per accendere il LED nel <code>loop()</code>?</p></div></div><div class="scambio"><div class="fumetto alunno"><span class="nascosto">Domanda: </span><p>ah digitalWrite(ledPin,HIGH) !!</p></div><div class="fumetto robot"><span class="nascosto">Risposta di DidaBot: </span><p>Esatto! <code>digitalWrite(ledPin, HIGH)</code> è la sintassi corretta per accendere il LED. Ottimo lavoro!</p>
+<p>Ora il tuo sketch sta prendendo forma:</p>
+<pre>int ledPin = 8; // Abbiamo scelto il pin digitale 8 per il nostro LED
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  // Qui accendi il LED
+  digitalWrite(ledPin, HIGH);
+
+  // Qui devi attendere per un secondo
+  // delay(...);
+
+  // Qui devi spegnere il LED
+  // digitalWrite(..., ...);
+
+  // Qui devi attendere per un altro secondo
+  // delay(...);
+}</pre>
+<p>Abbiamo acceso il LED. Il prossimo passo è farlo rimanere acceso per un secondo. Quale funzione useresti per creare una pausa e quanti millisecondi ci sono in un secondo?</p></div></div><p class="lettura"><strong>Da notare.</strong> Alla richiesta del codice, il chatbot risponde con uno scheletro da completare e poi segue i tentativi dello studente, una riga alla volta.</p></article><article class="registrata" id="chat-3"><h3>Confronto tra tre tipi di motore</h3><p class="quando">La conversazione è stata registrata il 28 dicembre 2026.</p><div class="scambio"><div class="fumetto alunno"><span class="nascosto">Domanda: </span><p>Confronta in una tabella servomotore, motore DC e motore passo-passo: come si controllano con Arduino, precisione, driver necessario e un uso tipico.</p></div><div class="fumetto robot"><span class="nascosto">Risposta di DidaBot: </span><p>Ottima domanda! Capire le differenze tra questi tipi di motori è fondamentale per scegliere quello giusto per i tuoi progetti.</p>
+<p>Ecco una tabella che li confronta per i punti che hai chiesto:</p>
+<div class="scorri"><table><thead><tr><th scope="col">Caratteristica</th><th scope="col">Servomotore</th><th scope="col">Motore DC</th><th scope="col">Motore Passo-Passo</th></tr></thead><tbody><tr><th scope="row"><strong>Controllo con Arduino</strong></th><td data-e="Servomotore">Segnale PWM (libreria Servo.h)</td><td data-e="Motore DC">Segnale PWM (per velocità)</td><td data-e="Motore Passo-Passo">Sequenza di impulsi digitali</td></tr><tr><th scope="row"><strong>Precisione</strong></th><td data-e="Servomotore">Alta (controllo angolare preciso)</td><td data-e="Motore DC">Bassa (controllo velocità, non posizione)</td><td data-e="Motore Passo-Passo">Alta (controllo angolare preciso)</td></tr><tr><th scope="row"><strong>Driver necessario</strong></th><td data-e="Servomotore">Nessuno (piccoli); driver esterno (grandi)</td><td data-e="Motore DC">Driver H-bridge (es. L293D, L298N)</td><td data-e="Motore Passo-Passo">Driver specifico (es. A4988, ULN2003)</td></tr><tr><th scope="row"><strong>Uso tipico</strong></th><td data-e="Servomotore">Bracci robotici; controllo valvole</td><td data-e="Motore DC">Ruote di robot; ventole</td><td data-e="Motore Passo-Passo">Stampanti 3D; CNC; puntatori</td></tr></tbody></table></div>
+<p>Spero che questa tabella ti sia utile per avere un quadro chiaro.</p>
+<p>Hai qualche domanda specifica su uno di questi motori o su come funzionano i loro driver?</p></div></div><p class="lettura"><strong>Da notare.</strong> A una domanda di teoria il chatbot fornisce una risposta completa, ordinata in una tabella.</p></article><article class="registrata" id="chat-4"><h3>Fotoresistenza e analogRead</h3><p class="quando">La conversazione è stata registrata il 28 dicembre 2026.</p><div class="scambio"><div class="fumetto alunno"><span class="nascosto">Domanda: </span><p>Scrivi e spiega le formule del partitore di tensione con una fotoresistenza e quella per convertire il valore di analogRead in volt.</p></div><div class="fumetto robot"><span class="nascosto">Risposta di DidaBot: </span><p>Certo, analizziamo queste due formule fondamentali!</p>
+<h4>Partitore di tensione con fotoresistenza</h4>
+<p>Il partitore di tensione è un circuito molto comune per leggere il valore di una resistenza variabile, come la fotoresistenza, tramite un ingresso analogico di Arduino.</p>
+<p><strong>Circuito:</strong><br>Immagina di avere una resistenza fissa (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow></semantics></math></span>) e la fotoresistenza (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>L</mi><mi>D</mi><mi>R</mi></mrow></msub></mrow></semantics></math></span>) collegate in serie tra la tensione di alimentazione (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow></semantics></math></span>, tipicamente 5V su Arduino) e massa (GND). Il punto di giunzione tra le due resistenze è collegato a un pin analogico di Arduino.</p>
+<p><strong>Formula:</strong><br>La tensione (<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow></semantics></math></span>) che Arduino legge al pin analogico è data da:</p>
+<p><span class="formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>×</mo><mfrac><msub><mi>R</mi><mrow><mi>L</mi><mi>D</mi><mi>R</mi></mrow></msub><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mrow><mi>L</mi><mi>D</mi><mi>R</mi></mrow></msub></mrow></mfrac></mrow></semantics></math></span></span></p>
+<p><strong>Spiegazione:</strong></p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow></semantics></math></span>: È la tensione di alimentazione del partitore, di solito 5V da Arduino.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow></semantics></math></span>: È la resistenza fissa che scegli tu. Il suo valore influenza la sensibilità del partitore.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>L</mi><mi>D</mi><mi>R</mi></mrow></msub></mrow></semantics></math></span>: È la resistenza della fotoresistenza, che varia in base alla quantità di luce che la colpisce. Più luce c&#39;è, minore è la sua resistenza.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow></semantics></math></span>: È la tensione che viene misurata dal pin analogico di Arduino. Questa tensione sarà proporzionale alla resistenza della fotoresistenza rispetto alla resistenza totale del partitore.</li>
+</ul>
+<p>In pratica, quando la luce cambia, cambia <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>L</mi><mi>D</mi><mi>R</mi></mrow></msub></mrow></semantics></math></span>, e di conseguenza cambia <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow></semantics></math></span>. Arduino legge <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow></semantics></math></span> come un valore digitale (da 0 a 1023).</p>
+<h4>Conversione da <code>analogRead</code> a Volt</h4>
+<p>La funzione <code>analogRead()</code> di Arduino restituisce un valore intero compreso tra 0 e 1023. Questo valore rappresenta la tensione misurata sul pin analogico rispetto alla tensione di riferimento (solitamente 5V). Per convertire questo valore digitale in una tensione in Volt, usiamo la seguente formula:</p>
+<p><strong>Formula:</strong></p>
+<p><span class="formula"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>m</mi><mi>i</mi><mi>s</mi><mi>u</mi><mi>r</mi><mi>a</mi><mi>t</mi><mi>a</mi></mrow></msub><mo>=</mo><mtext>valore_analogRead</mtext><mo>×</mo><mfrac><msub><mi>V</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msub><mn>1023</mn></mfrac></mrow></semantics></math></span></span></p>
+<p><strong>Spiegazione:</strong></p>
+<ul>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>m</mi><mi>i</mi><mi>s</mi><mi>u</mi><mi>r</mi><mi>a</mi><mi>t</mi><mi>a</mi></mrow></msub></mrow></semantics></math></span>: È la tensione reale in Volt che era presente sul pin analogico.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>valore_analogRead</mtext></mrow></semantics></math></span>: È il valore intero (da 0 a 1023) restituito dalla funzione <code>analogRead()</code>.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msub></mrow></semantics></math></span>: È la tensione di riferimento del convertitore analogico-digitale (ADC) di Arduino. Per la maggior parte delle schede Arduino, è 5V. Se usi <code>analogReference(EXTERNAL)</code> o <code>analogReference(INTERNAL)</code>, questo valore può cambiare.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1023</mn></mrow></semantics></math></span>: È il valore massimo che <code>analogRead()</code> può restituire (corrispondente a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>10</mn></msup><mo>−</mo><mn>1</mn></mrow></semantics></math></span>, dato che l&#39;ADC di Arduino ha una risoluzione a 10 bit).</li>
+</ul>
+<p>Questa formula ti permette di sapere esattamente quanti Volt sta leggendo Arduino in un dato momento.</p>
+<p>Hai domande su come scegliere il valore di <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mn>1</mn></msub></mrow></semantics></math></span> per il partitore, o su come la risoluzione a 10 bit influisce sulla precisione della lettura?</p></div></div><p class="lettura"><strong>Da notare.</strong> Le formule sono scritte come in un libro di testo e sono accompagnate dal significato di ogni simbolo.</p></article></div><p class="fondo">Questa finestra mostra una registrazione e non consente di scrivere. L’accesso al chatbot si ottiene su richiesta: <a class="" href="mailto:edoardo.salza@gmail.com?subject=Richiesta%20di%20prova%3A%20DidaBot%20Laboratorio%20di%20Robotica&amp;body=Nome%20e%20cognome%3A%0D%0AScuola%20e%20citt%C3%A0%3A%0D%0AMateria%20e%20classi%3A%0D%0APeriodo%20desiderato%20per%20la%20prova%3A%0D%0AAccount%20Google%20per%20l%E2%80%99accesso%3A%0D%0A%0D%0AUso%20previsto%3A%0D%0A">richiedi una prova</a>.</p></section></div></div></section><section class="fascia " id=video><div class="dentro"><h2>Video e confronto</h2><p>Un video mostrerà il chatbot in funzione. Un confronto presenterà le risposte di DidaBot e di un chatbot generico alla stessa domanda.</p><div class="azioni"><span class="stato corso">In preparazione</span></div></div></section><section class="fascia chiara " id=prova><div class="dentro"><h2>Come funziona la prova</h2><ol class="passi" style="margin-top:28px"><li><strong>Richiesta</strong>Il pulsante prepara un’email con le informazioni necessarie. Il messaggio parte soltanto quando il docente lo invia.</li><li><strong>Accesso</strong>L’autore abilita l’account Google del docente per un periodo concordato. L’accesso è personale.</li><li><strong>Prova</strong>Il docente pone al chatbot le domande tipiche dei propri studenti. Le sue osservazioni contribuiscono a migliorarlo.</li></ol>
+<div class="nota"><p>La prova è riservata ai docenti. L’email e la chat non devono contenere dati personali di studenti.</p></div><h3 class="gruppo">Gli altri chatbot</h3><ul class="altri"><li><a href="../sistemi-automatici/index.html">DidaBot Sistemi Automatici</a></li><li><a href="../matematica/index.html">DidaBot Matematica per il biennio</a></li><li><a href="../storia-medievale/index.html">DidaBot Storia medievale</a></li></ul></div></section><section class="chiusura"><div class="dentro"><div><h2>Richiesta di prova</h2><p>L’accesso viene attivato su richiesta. L’email deve indicare la scuola, la materia e il periodo desiderato.</p></div><a class="bottone" href="mailto:edoardo.salza@gmail.com?subject=Richiesta%20di%20prova%3A%20DidaBot%20Laboratorio%20di%20Robotica&amp;body=Nome%20e%20cognome%3A%0D%0AScuola%20e%20citt%C3%A0%3A%0D%0AMateria%20e%20classi%3A%0D%0APeriodo%20desiderato%20per%20la%20prova%3A%0D%0AAccount%20Google%20per%20l%E2%80%99accesso%3A%0D%0A%0D%0AUso%20previsto%3A%0D%0A">Richiedi una prova</a></div></section></main>
+<footer class="piede"><div class="dentro">
+<p>© 2025-2026 Edoardo Salza. Il sito presenta i lavori dell’autore. Il codice, i prompt e i materiali sono protetti dalle rispettive licenze.</p>
+<nav aria-label="Piè di pagina"><a href="../scuole/index.html">Per le scuole</a><a href="../../ebook/index.html">Ebook</a><a href="../../privacy/index.html">Privacy</a><a href="mailto:edoardo.salza@gmail.com">edoardo.salza@gmail.com</a></nav>
+</div></footer>
+</body>
+</html>
