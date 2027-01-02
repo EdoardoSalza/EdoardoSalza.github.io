@@ -1,9 +1,9 @@
 {
  "robotica": [
   {
-   "titolo": "Il LED non lampeggia: dov’è l’errore?",
+   "titolo": "Errore nel codice di un LED",
    "tipo": "Errore da trovare",
-   "nota": "Mostra la riga da guardare e chiede allo studente di correggerla.",
+   "nota": "Il chatbot mostra la riga da esaminare e chiede allo studente di correggerla.",
    "data": "2026-12-28",
    "precedente": false,
    "scambi": [
@@ -14,9 +14,9 @@
    ]
   },
   {
-   "titolo": "«Dammi il codice»",
+   "titolo": "Lo studente chiede il codice",
    "tipo": "Conversazione",
-   "nota": "Alla richiesta del codice risponde con uno scheletro da completare, poi segue i tentativi dello studente una riga alla volta.",
+   "nota": "Alla richiesta del codice, il chatbot risponde con uno scheletro da completare e poi segue i tentativi dello studente, una riga alla volta.",
    "data": "2026-11-24",
    "precedente": true,
    "scambi": [
@@ -51,9 +51,9 @@
    ]
   },
   {
-   "titolo": "Servo, motore DC o passo-passo?",
+   "titolo": "Confronto tra tre tipi di motore",
    "tipo": "Tabella",
-   "nota": "Una domanda di teoria riceve una risposta completa, ordinata in tabella.",
+   "nota": "A una domanda di teoria il chatbot fornisce una risposta completa, ordinata in una tabella.",
    "data": "2026-12-28",
    "precedente": false,
    "scambi": [
@@ -66,7 +66,7 @@
   {
    "titolo": "Fotoresistenza e analogRead",
    "tipo": "Formule",
-   "nota": "Le formule sono scritte come sul libro, con il significato di ogni simbolo.",
+   "nota": "Le formule sono scritte come in un libro di testo e sono accompagnate dal significato di ogni simbolo.",
    "data": "2026-12-28",
    "precedente": false,
    "scambi": [
@@ -79,9 +79,9 @@
  ],
  "sistemi-automatici": [
   {
-   "titolo": "Un programma Processing già pronto",
+   "titolo": "Richiesta di un programma Processing",
    "tipo": "Codice",
-   "nota": "Non consegna il programma: spiega la logica e chiede da quale passo cominciare.",
+   "nota": "Il chatbot non consegna il programma: ne spiega la logica e chiede da quale passo cominciare.",
    "data": "2026-12-28",
    "precedente": false,
    "scambi": [
@@ -94,7 +94,7 @@
   {
    "titolo": "Sistemi del secondo ordine a confronto",
    "tipo": "Tabella",
-   "nota": "Una domanda di ripasso riceve uno schema completo, da usare per studiare.",
+   "nota": "A una domanda di ripasso il chatbot fornisce uno schema completo, utile per lo studio.",
    "data": "2026-12-28",
    "precedente": false,
    "scambi": [
@@ -120,9 +120,9 @@
  ],
  "matematica": [
   {
-   "titolo": "Trova l’errore nell’equazione",
+   "titolo": "Errore in un’equazione",
    "tipo": "Errore da trovare",
-   "nota": "Indica il passaggio sbagliato e chiede quale regola manca.",
+   "nota": "Il chatbot indica il passaggio errato e chiede quale regola non sia stata applicata.",
    "data": "2026-12-28",
    "precedente": false,
    "scambi": [
@@ -133,9 +133,9 @@
    ]
   },
   {
-   "titolo": "Un sistema con il metodo di Cramer",
+   "titolo": "Sistema lineare con il metodo di Cramer",
    "tipo": "Esercizio",
-   "nota": "Prepara i determinanti e si ferma: il primo calcolo spetta allo studente.",
+   "nota": "Il chatbot imposta i determinanti e si ferma: il primo calcolo spetta allo studente.",
    "data": "2026-12-28",
    "precedente": false,
    "scambi": [
@@ -148,7 +148,7 @@
   {
    "titolo": "Media e mediana dei voti",
    "tipo": "Esercizio",
-   "nota": "Ordina i dati in tabella, scrive la formula e lascia il conto allo studente.",
+   "nota": "Il chatbot ordina i dati in una tabella, scrive la formula e lascia il calcolo allo studente.",
    "data": "2026-12-28",
    "precedente": false,
    "scambi": [
@@ -161,7 +161,7 @@
   {
    "titolo": "Discriminante e parabola",
    "tipo": "Tabella",
-   "nota": "Collega tre argomenti in una sola tabella.",
+   "nota": "La risposta collega tre argomenti in una sola tabella.",
    "data": "2026-12-28",
    "precedente": false,
    "scambi": [
@@ -174,7 +174,7 @@
   {
    "titolo": "Vertice, asse, fuoco e distanza",
    "tipo": "Formule",
-   "nota": "Le formule sono scritte come sul libro, con la spiegazione dei termini.",
+   "nota": "Le formule sono scritte come in un libro di testo e sono accompagnate dalla spiegazione dei termini.",
    "data": "2026-12-28",
    "precedente": false,
    "scambi": [

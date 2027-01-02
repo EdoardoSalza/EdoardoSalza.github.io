@@ -56,7 +56,7 @@ def testata(p):
 
 
 PIEDE = f'''<footer class="piede"><div class="dentro">
-<p>© 2025-2026 Edoardo Salza. Il sito presenta i lavori. Codice, prompt e materiali restano protetti dalle rispettive licenze.</p>
+<p>© 2025-2026 Edoardo Salza. Il sito presenta i lavori dell’autore. Il codice, i prompt e i materiali sono protetti dalle rispettive licenze.</p>
 <nav aria-label="Piè di pagina"><a href="/didabot/scuole/">Per le scuole</a><a href="/ebook/">Ebook</a><a href="/privacy/">Privacy</a><a href="mailto:{EMAIL}">{EMAIL}</a></nav>
 </div></footer>'''
 
@@ -109,7 +109,7 @@ def main():
         s = f.read_text(encoding="utf-8")
         f.write_text(s.replace("@@", re.search(r'<a href="([^"]+)"', s).group(1)), encoding="utf-8")
     nf = dict(via="/404.html", sezione="", titolo="Pagina non trovata", descrizione="Pagina non trovata",
-              corpo='<div class="apertura pagina"><div class="dentro"><h1>Questa pagina non esiste</h1><p>L’indirizzo può essere cambiato con il nuovo sito. Riparti dal menu qui sopra oppure dalla <a href="/">pagina iniziale</a>.</p></div></div>')
+              corpo='<div class="apertura pagina"><div class="dentro"><h1>Questa pagina non esiste</h1><p>L’indirizzo potrebbe essere cambiato con il nuovo sito. La navigazione può riprendere dal menu oppure dalla <a href="/">pagina iniziale</a>.</p></div></div>')
     # la pagina 404 puo' comparire a qualunque profondita': i collegamenti partono dalla radice
     scrivi("/404.html", pagina(nf, dalla_radice=True))
     (RADICE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
